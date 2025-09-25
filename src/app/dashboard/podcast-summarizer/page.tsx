@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -5,9 +6,12 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter }
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import { Loader2, Radio, FileUp, AlertCircle, Download } from 'lucide-react';
+import { Loader2, Radio, AlertCircle, Download } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
+import { summarizeFile } from '@/ai/flows/file-summarization';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { useToast } from '@/hooks/use-toast';
 
 export default function PodcastSummarizerPage() {
   const [url, setUrl] = useState('');
@@ -15,13 +19,25 @@ export default function PodcastSummarizerPage() {
   const [summary, setSummary] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const { toast } = useToast();
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
     if (selectedFile) {
       setFile(selectedFile);
       setUrl('');
+      setError('');
+      setSummary('');
     }
+  };
+  
+  const fileToDataUri = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -30,15 +46,30 @@ export default function PodcastSummarizerPage() {
       setError('Please enter a URL or upload a file.');
       return;
     }
+     if (url.trim()) {
+      setError('Summarization from URL is not yet implemented.');
+      return;
+    }
     setError('');
     setIsLoading(true);
     setSummary('');
 
-    // Simulate AI generation
-    setTimeout(() => {
-      setSummary("This is a simulated summary of the podcast. The key points discussed were the future of technology, the importance of AI in daily life, and how to stay updated with the latest trends. The speakers provided valuable insights and practical tips for listeners.");
-      setIsLoading(false);
-    }, 2500);
+    try {
+        if (file) {
+            const fileDataUri = await fileToDataUri(file);
+            const result = await summarizeFile({
+                fileName: file.name,
+                fileDataUri,
+                length: 'medium',
+            });
+            setSummary(result.summary);
+        }
+    } catch (e) {
+        console.error(e);
+        setError("An error occurred during summarization. Please try again.");
+    } finally {
+        setIsLoading(false);
+    }
   };
 
   const downloadSummary = () => {
@@ -52,6 +83,10 @@ export default function PodcastSummarizerPage() {
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(downloadUrl);
+        toast({
+            title: "Downloaded!",
+            description: "The summary has been downloaded.",
+        });
     }
   };
 
@@ -62,7 +97,7 @@ export default function PodcastSummarizerPage() {
           <CardTitle className="font-headline text-2xl">Podcast Summarizer</CardTitle>
           <CardDescription>Summarize your favorite podcasts using a URL or file upload.</CardDescription>
         </CardHeader>
-        <Tabs defaultValue="url" className="w-full">
+        <Tabs defaultValue="file" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="url">From URL</TabsTrigger>
             <TabsTrigger value="file">From File</TabsTrigger>
