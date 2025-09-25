@@ -225,7 +225,7 @@ export default function TimerPage() {
   );
 
   return (
-    <div className={cn("flex justify-center h-full w-full", isFullScreen ? 'fixed inset-0 bg-background z-50 items-center' : 'relative')}>
+    <div className={cn("flex justify-center min-h-screen w-full", isFullScreen ? 'fixed inset-0 bg-background z-50 items-center' : 'relative')}>
       <div className="absolute top-4 right-4 z-10">
         {!isFullScreen ? (
             <Button onClick={() => setIsFullScreen(true)} variant="ghost" size="icon" className="text-white hover:bg-white/20 hover:text-white">
