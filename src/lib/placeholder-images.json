@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "document-tools",
+      "description": "Abstract image of documents and text",
+      "imageUrl": "https://images.unsplash.com/photo-1626285526794-e6ca46c4b388?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2N1bWVudCUyMHBhcGVyfGVufDB8fHx8MTc1ODY5ODk3NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "document paper"
+    },
+    {
+      "id": "study-tools",
+      "description": "Image of books and study materials",
+      "imageUrl": "https://images.unsplash.com/photo-1494752506380-096c49c33b8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxib29rcyUyMHN0dWR5fGVufDB8fHx8MTc1ODczMTgzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "books study"
+    },
+    {
+      "id": "video-audio-tools",
+      "description": "Abstract image representing video and audio waves",
+      "imageUrl": "https://images.unsplash.com/photo-1595520467722-98c9fd0f8fbd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aWRlbyUyMGF1ZGlvfGVufDB8fHx8MTc1ODc5Njk2MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "video audio"
+    },
+    {
+      "id": "presentation-tools",
+      "description": "Image of a presentation slide or a person presenting",
+      "imageUrl": "https://images.unsplash.com/photo-1737335503291-b937df4d3ce9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwcmVzZW50YXRpb24lMjBzbGlkZXxlbnwwfHx8fDE3NTg3Mjc2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "presentation slide"
+    },
+    {
+      "id": "language-tools",
+      "description": "Abstract image representing multiple languages",
+      "imageUrl": "https://images.unsplash.com/photo-1707912770284-204eae809520?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGFuZ3VhZ2UlMjB0cmFuc2xhdGV8ZW58MHx8fHwxNzU4Nzk2OTYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "language translate"
+    },
+    {
+      "id": "productivity-tools",
+      "description": "Image representing automation and productivity, like gears or a checklist",
+      "imageUrl": "https://images.unsplash.com/photo-1742163961842-393a43f4ea40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhdXRvbWF0aW9uJTIwZ2VhcnxlbnwwfHx8fDE3NTg3OTY5NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "automation gear"
+    }
+  ]
 }

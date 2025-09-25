@@ -1,1 +1,7 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/file-summarization.ts';
+import '@/ai/flows/ai-essay-report-generation.ts';
+import '@/ai/flows/multi-language-summarization.ts';
+import '@/ai/flows/unified-language-tool.ts';
