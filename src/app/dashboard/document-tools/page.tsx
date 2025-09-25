@@ -22,6 +22,8 @@ import {
   MessageSquare,
   Quote,
   Zap,
+  Languages,
+  Combine,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -85,6 +87,8 @@ const categories = [
 const tools = [
     { id: 'summarize', href: '/dashboard/summarize', icon: <FileText className="w-6 h-6" />, title: 'Summarize Text', description: 'Effortlessly condense large text into shorter summaries. Save time and increase productivity.', category: 'Writing & Content', isFavorite: true },
     { id: 'article', href: '/dashboard/essay-generator', icon: <BookOpen className="w-6 h-6" />, title: 'Article Generator', description: 'Instantly create unique articles on any topic. Boost engagement, improve SEO, and save time.', category: 'Writing & Content', isFavorite: false },
+    { id: 'multi-language-summary', href: '/dashboard/multi-language-summary', icon: <Languages className="w-6 h-6" />, title: 'Multi-language Summary', description: 'Summarize text from one language to another.', category: 'Writing & Content', isFavorite: false },
+    { id: 'language-tools', href: '/dashboard/language-tools', icon: <Combine className="w-6 h-6" />, title: 'Unified Language Tools', description: 'Grammar check, rewrite, or translate text.', category: 'Writing & Content', isFavorite: false },
     { id: 'product_name', href: '#', icon: <Type className="w-6 h-6" />, title: 'Product Name Generator', description: 'Create catchy product names with ease. Attract customers and boost sales effortlessly.', category: 'Business', isFavorite: false },
     { id: 'blog_post', href: '#', icon: <Megaphone className="w-6 h-6" />, title: 'Blog Post Ideas', description: 'Unlock your creativity with unique blog post ideas. Generate endless inspiration and take your content to the next level.', category: 'Writing & Content', isFavorite: true },
     { id: 'instagram_captions', href: '#', icon: <Palette className="w-6 h-6" />, title: 'Instagram Captions', description: 'Elevate your Instagram game with captivating captions. Generate unique captions that engage followers and increase your reach.', category: 'Social Media', isFavorite: false },
