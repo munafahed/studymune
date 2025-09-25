@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Inter, Poppins } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
-import { FirebaseClientProvider } from '../firebase/client-provider';
+import { FirebaseClientProvider } from '../firebase.tsx';
 
 const fontHeadline = Poppins({
   subsets: ['latin'],

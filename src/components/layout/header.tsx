@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '../theme-toggle';
-import { useUser } from '../../firebase';
+import { useUser } from '../../firebase.tsx';
 import {
   DropdownMenu,
   DropdownMenuContent,
