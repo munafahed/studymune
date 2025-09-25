@@ -1,7 +1,14 @@
+import Sidebar from "@/components/layout/sidebar";
+
 export default function DashboardLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="container mx-auto py-8 px-4">{children}</div>;
+  return (
+    <div className="flex min-h-screen bg-secondary/50">
+      <Sidebar />
+      <main className="flex-1">{children}</main>
+    </div>
+  );
 }
