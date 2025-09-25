@@ -11,19 +11,22 @@ const StudyMuneLogo = () => (
       xmlns="http://www.w3.org/2000/svg"
       className="text-primary"
     >
-        <path d="M6 26V9.5C6 8.16667 6.41667 7.04167 7.25 6.125C8.08333 5.20833 9.16667 4.75 10.5 4.75H24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M26 26V9.5C26 8.16667 25.5833 7.04167 24.75 6.125C23.9167 5.20833 22.8333 4.75 21.5 4.75H8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M11 26C11 24.8333 11.25 23.9167 11.75 23.25C12.25 22.5833 13.0417 22.125 14.125 21.875C15.2083 21.625 16.3333 21.625 17.5 21.875C18.6667 22.125 19.625 22.5833 20.375 23.25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M12 11H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M12 15H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+      <path
+        d="M16 3C10.48 3 6 7.48 6 13C6 17.05 8.44 20.4 12 21.95V24H9V26H15V21.95C18.56 20.4 21 17.05 21 13C21 7.48 16.52 3 16 3ZM16 5C15.45 5 15 5.45 15 6C15 6.55 15.45 7 16 7C16.55 7 17 6.55 17 6C17 5.45 16.55 5 16 5ZM13.5 8C13.22 8 13 8.22 13 8.5C13 8.78 13.22 9 13.5 9H18.5C18.78 9 19 8.78 19 8.5C19 8.22 18.78 8 18.5 8H13.5Z"
+        fill="currentColor"
+      />
+      <path
+        d="M12 28H20C21.1 28 22 27.1 22 26V24H10V26C10 27.1 10.9 28 12 28Z"
+        fill="currentColor"
+      />
     </svg>
   );
 
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container flex h-16 items-center">
-        <div className="mr-auto flex items-center">
+      <div className="container flex h-16 items-center justify-between">
+        <div className="flex items-center">
           <Link href="/" className="flex items-center space-x-2">
             <StudyMuneLogo />
             <span className="font-bold text-lg font-headline">StudyMune</span>
@@ -35,7 +38,7 @@ export default function Header() {
             <Link href="#" className="transition-colors hover:text-primary text-foreground/60">About</Link>
             <Link href="#" className="transition-colors hover:text-primary text-foreground/60">Contact</Link>
         </nav>
-        <div className="flex flex-1 items-center justify-end space-x-2">
+        <div className="flex items-center justify-end space-x-2">
             <ThemeToggle />
             <Button variant="ghost" asChild>
               <Link href="#">Log In</Link>
