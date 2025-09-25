@@ -25,6 +25,8 @@ import {
   Star,
   CheckCircle,
   Zap,
+  ScanSearch,
+  Wand2,
 } from 'lucide-react';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
@@ -75,6 +77,18 @@ const tools = [
     description: 'Create interactive flashcards from your notes for effective learning.',
     href: '/dashboard/flashcard-generator',
     icon: <Lightbulb className="h-6 w-6" />,
+  },
+   {
+    title: 'AI Detector',
+    description: 'Analyze text to determine the probability of AI-generated content.',
+    href: '/dashboard/ai-detector',
+    icon: <ScanSearch className="h-6 w-6" />,
+  },
+  {
+    title: 'Regenerate Text',
+    description: 'Rewrite text to sound more natural and human-like while preserving meaning.',
+    href: '/dashboard/regenerate-text',
+    icon: <Wand2 className="h-6 w-6" />,
   },
   {
     title: 'Mind Map Generator',

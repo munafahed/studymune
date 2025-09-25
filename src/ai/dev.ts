@@ -8,3 +8,5 @@ import '@/ai/flows/unified-language-tool.ts';
 import '@/ai/flows/question-generation.ts';
 import '@/ai/flows/flashcard-generation.ts';
 import '@/ai/flows/citation-generator.ts';
+import '@/ai/flows/ai-detector.ts';
+import '@/ai/flows/regenerate-text.ts';
