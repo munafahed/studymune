@@ -113,9 +113,8 @@ export default function TimerPage() {
             <Image
                 src={selectedThemeImage.imageUrl}
                 alt={selectedThemeImage.description}
-                layout="fill"
-                objectFit="cover"
-                className="absolute inset-0 -z-10 brightness-75"
+                fill
+                className="absolute inset-0 -z-10 object-cover brightness-75"
             />
         )}
         <div className="bg-black/20 backdrop-blur-sm p-8 rounded-2xl w-full max-w-2xl flex flex-col items-center">
