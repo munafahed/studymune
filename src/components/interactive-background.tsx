@@ -4,9 +4,11 @@ import { useEffect, useMemo, useState } from 'react';
 import Particles, { initParticlesEngine } from '@tsparticles/react';
 import { type Container, type ISourceOptions } from '@tsparticles/engine';
 import { loadSlim } from 'tsparticles-slim';
+import { useTheme } from 'next-themes';
 
 export default function InteractiveBackground() {
   const [init, setInit] = useState(false);
+  const { theme } = useTheme();
 
   useEffect(() => {
     initParticlesEngine(async (engine) => {
@@ -22,7 +24,7 @@ export default function InteractiveBackground() {
     () => ({
       background: {
         color: {
-          value: 'hsl(105 10% 96%)', // background HSL from globals.css
+          value: theme === 'dark' ? 'hsl(22 10% 10%)' : 'hsl(105 10% 96%)',
         },
       },
       fpsLimit: 60,
@@ -42,10 +44,10 @@ export default function InteractiveBackground() {
       },
       particles: {
         color: {
-          value: 'hsl(138 30% 30%)', // primary HSL
+          value: theme === 'dark' ? 'hsl(138 30% 40%)' : 'hsl(138 30% 30%)',
         },
         links: {
-          color: 'hsl(138 30% 40%)', // slightly lighter primary
+          color: theme === 'dark' ? 'hsl(138 30% 50%)' : 'hsl(138 30% 40%)',
           distance: 150,
           enable: true,
           opacity: 0.5,
@@ -83,13 +85,14 @@ export default function InteractiveBackground() {
       },
       detectRetina: true,
     }),
-    [],
+    [theme],
   );
 
   if (init) {
     return (
         <Particles
           id="tsparticles"
+          key={theme}
           particlesLoaded={particlesLoaded}
           options={options}
           className="absolute inset-0 -z-0"

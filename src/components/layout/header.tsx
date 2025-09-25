@@ -1,6 +1,7 @@
 import { GraduationCap } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { ThemeToggle } from '../theme-toggle';
 
 export default function Header() {
   return (
@@ -14,8 +15,9 @@ export default function Header() {
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <nav className="flex items-center">
+            <ThemeToggle />
             <Button variant="ghost" asChild>
-              <Link href="/">Dashboard</Link>
+              <Link href="/dashboard">Dashboard</Link>
             </Button>
             <Button variant="ghost" asChild>
               <Link href="#">Log In</Link>
