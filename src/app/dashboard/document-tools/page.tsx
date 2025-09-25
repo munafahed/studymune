@@ -26,6 +26,18 @@ import {
   Combine,
   ScanSearch,
   Wand2,
+  Share2,
+  ListChecks,
+  CalendarClock,
+  Mic2,
+  Radio,
+  Presentation,
+  Brush,
+  FileOutput,
+  AlarmClock,
+  Clock,
+  FileUp,
+  Calculator
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -80,25 +92,38 @@ const AiWriterToolCard = ({
 
 
 const categories = [
-    "All", "Favorite", "Writing & Content", "Website", "UPSC", 
-    "Travel & Lifestyle", "Scholarship", "Research / PhD", 
-    "Job Search", "IIT-JEE", "IELTS", "GMAT", "Entertainment", 
-    "Email", "Business", "Academic & Education"
+    "All", "Favorite", "Writing & Content", "Study Tools", "Productivity", 
 ];
 
 const tools = [
-    { id: 'summarize', href: '/dashboard/summarize', icon: <FileText className="w-6 h-6" />, title: 'Summarize Text', description: 'Effortlessly condense large text into shorter summaries. Save time and increase productivity.', category: 'Writing & Content', isFavorite: true },
-    { id: 'article', href: '/dashboard/essay-generator', icon: <BookOpen className="w-6 h-6" />, title: 'Article Generator', description: 'Instantly create unique articles on any topic. Boost engagement, improve SEO, and save time.', category: 'Writing & Content', isFavorite: false },
+    // Writing and Content
+    { id: 'summarize', href: '/dashboard/summarize', icon: <FileText className="w-6 h-6" />, title: 'Summarize Text', description: 'Effortlessly condense large text into shorter summaries.', category: 'Writing & Content', isFavorite: true },
+    { id: 'article', href: '/dashboard/essay-generator', icon: <BookOpen className="w-6 h-6" />, title: 'Article Generator', description: 'Instantly create unique articles on any topic.', category: 'Writing & Content', isFavorite: false },
     { id: 'multi-language-summary', href: '/dashboard/multi-language-summary', icon: <Languages className="w-6 h-6" />, title: 'Multi-language Summary', description: 'Summarize text from one language to another.', category: 'Writing & Content', isFavorite: false },
     { id: 'language-tools', href: '/dashboard/language-tools', icon: <Combine className="w-6 h-6" />, title: 'Unified Language Tools', description: 'Grammar check, rewrite, or translate text.', category: 'Writing & Content', isFavorite: false },
-    { id: 'ai_detector', href: '/dashboard/ai-detector', icon: <ScanSearch className="w-6 h-6" />, title: 'AI Detector', description: 'Analyze text to determine the probability of AI-generated content.', category: 'Academic & Education', isFavorite: true },
     { id: 'regenerate_text', href: '/dashboard/regenerate-text', icon: <Wand2 className="w-6 h-6" />, title: 'Regenerate Text', description: 'Rewrite text to sound more natural and human-like.', category: 'Writing & Content', isFavorite: true },
-    { id: 'product_name', href: '#', icon: <Type className="w-6 h-6" />, title: 'Product Name Generator', description: 'Create catchy product names with ease. Attract customers and boost sales effortlessly.', category: 'Business', isFavorite: false },
-    { id: 'blog_post', href: '#', icon: <Megaphone className="w-6 h-6" />, title: 'Blog Post Ideas', description: 'Unlock your creativity with unique blog post ideas. Generate endless inspiration and take your content to the next level.', category: 'Writing & Content', isFavorite: true },
-    { id: 'instagram_captions', href: '#', icon: <Palette className="w-6 h-6" />, title: 'Instagram Captions', description: 'Elevate your Instagram game with captivating captions. Generate unique captions that engage followers and increase your reach.', category: 'Social Media', isFavorite: false },
-    { id: 'instagram_hashtags', href: '#', icon: <Hash className="w-6 h-6" />, title: 'Instagram Hashtags', description: 'Boost your Instagram reach with relevant hashtags. Generate optimal, trending hashtags and increase your visibility.', category: 'Social Media', isFavorite: true },
-    { id: 'paragraph_generator', href: '#', icon: <MessageSquare className="w-6 h-6" />, title: 'Paragraph Generator', description: 'Generate a paragraph with keywords and description. Never struggle with writer\'s block again. Generate flawless paragraphs that captivate readers.', category: 'Writing & Content', isFavorite: false },
-    { id: 'faq_generator', href: '#', icon: <Quote className="w-6 h-6" />, title: 'FAQ Generator (All Datas)', description: 'Quickly create helpful FAQs. Our bi-powered generator provides custom responses to common questions in seconds.', category: 'Business', isFavorite: false },
+    { id: 'citation_generator', href: '/dashboard/citation-generator', icon: <Quote className="w-6 h-6" />, title: 'Citation Generator', description: 'Create citations in various styles like APA, MLA, and more.', category: 'Writing & Content', isFavorite: true },
+    
+    // Study Tools
+    { id: 'ai_detector', href: '/dashboard/ai-detector', icon: <ScanSearch className="w-6 h-6" />, title: 'AI Detector', description: 'Analyze text to determine the probability of AI-generated content.', category: 'Study Tools', isFavorite: true },
+    { id: 'question_generator', href: '/dashboard/question-generator', icon: <HelpCircle className="w-6 h-6" />, title: 'Question Generator', description: 'Generate insightful questions from any text or document.', category: 'Study Tools', isFavorite: false },
+    { id: 'flashcard_generator', href: '/dashboard/flashcard-generator', icon: <Lightbulb className="w-6 h-6" />, title: 'Flashcard Generator', description: 'Create interactive flashcards from your notes for effective learning.', category: 'Study Tools', isFavorite: false },
+    { id: 'mind_map', href: '/dashboard/mind-map-generator', icon: <Share2 className="w-6 h-6" />, title: 'Mind Map Generator', description: 'Visualize your ideas by generating an interactive mind map.', category: 'Study Tools', isFavorite: false },
+    { id: 'gpa_calculator', href: '/dashboard/gpa-calculator', icon: <Calculator className="w-6 h-6" />, title: 'GPA Calculator', description: 'Calculate your Grade Point Average based on grades and credits.', category: 'Study Tools', isFavorite: true },
+    { id: 'quiz_generator', href: '/dashboard/quiz-generator', icon: <ListChecks className="w-6 h-6" />, title: 'Quiz Generator', description: 'Create quizzes with multiple-choice or true/false questions from text.', category: 'Study Tools', isFavorite: false },
+    { id: 'study_plan', href: '/dashboard/study-plan-creator', icon: <CalendarClock className="w-6 h-6" />, title: 'Study Plan Creator', description: 'Organize your study schedule by inputting subjects and deadlines.', category: 'Study Tools', isFavorite: false },
+
+    // Video, Audio & Presentation
+    { id: 'audio_summary', href: '/dashboard/audio-summary', icon: <FileUp className="w-6 h-6" />, title: 'Audio Summarization', description: 'Get a quick summary from any audio file you upload.', category: 'Productivity', isFavorite: false },
+    { id: 'podcast_summary', href: '/dashboard/podcast-summarizer', icon: <Radio className="w-6 h-6" />, title: 'Podcast Summarizer', description: 'Summarize your favorite podcasts using a URL or file upload.', category: 'Productivity', isFavorite: false },
+    { id: 'presentation_generator', href: '/dashboard/presentation-generator', icon: <Presentation className="w-6 h-6" />, title: 'Presentation Generator', description: 'Generate a presentation with a specified number of slides.', category: 'Productivity', isFavorite: false },
+    { id: 'slide_designer', href: '/dashboard/slide-designer', icon: <Brush className="w-6 h-6" />, title: 'Slide Designer', description: 'Choose from various templates to design your presentation slides.', category: 'Productivity', isFavorite: false },
+
+    // Productivity
+    { id: 'text_to_pdf', href: '/dashboard/text-to-pdf', icon: <FileJson2 className="w-6 h-6" />, title: 'Text to PDF', description: 'Convert your text into a downloadable PDF document instantly.', category: 'Productivity', isFavorite: false },
+    { id: 'export', href: '/dashboard/export', icon: <FileOutput className="w-6 h-6" />, title: 'Export Content', description: 'Export your content to PDF, TXT, or Markdown formats.', category: 'Productivity', isFavorite: false },
+    { id: 'scheduler', href: '/dashboard/scheduler', icon: <AlarmClock className="w-6 h-6" />, title: 'Content Scheduler', description: 'Schedule your tasks and set reminders to stay on track.', category: 'Productivity', isFavorite: false },
+    { id: 'timer', href: '/dashboard/timer', icon: <Clock className="w-6 h-6" />, title: 'Student Timer', description: 'Use a timer with various designs to focus on your studies.', category: 'Productivity', isFavorite: true },
 ];
 
 
@@ -108,8 +133,7 @@ export default function DocumentToolsPage() {
     const filteredTools = tools.filter(tool => {
         if (activeCategory === "All") return true;
         if (activeCategory === "Favorite") return tool.isFavorite;
-        // A simple check, can be expanded for more complex category mapping
-        return tool.category === activeCategory || (activeCategory === "Academic & Education" && ['Writing & Content', 'Research / PhD'].includes(tool.category));
+        return tool.category === activeCategory;
     });
 
   return (
