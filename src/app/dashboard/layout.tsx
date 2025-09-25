@@ -9,7 +9,7 @@ export default function DashboardLayout({
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1 container py-8">{children}</main>
+      <main className="flex-1 container flex flex-col">{children}</main>
       <Footer />
     </div>
   );
