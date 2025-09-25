@@ -45,6 +45,9 @@ const prompt = ai.definePrompt({
 
   Input Text: {{{text}}}
   `,
+  config: {
+    model: 'googleai/gemini-2.5-flash',
+  }
 });
 
 const generateFlashcardsFlow = ai.defineFlow(
