@@ -1,4 +1,5 @@
 import ToolCard from '@/components/tool-card';
+import InteractiveBackground from '@/components/interactive-background';
 import {
   FileText,
   FileJson2,
@@ -155,15 +156,11 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <Header />
       <main className="flex-1">
-        <section 
-            className="relative h-[60vh] flex items-center justify-center text-center text-white bg-cover bg-center"
-            style={{backgroundImage: "url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080')"}}
-            data-ai-hint="students collaborating"
-        >
-            <div className="absolute inset-0 bg-black/50"></div>
-            <div className="relative container">
-                <h1 className="text-5xl md:text-7xl font-headline font-bold">Welcome to Scholar Suite</h1>
-                <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto">Your all-in-one platform for academic excellence. Let's make learning smarter, not harder.</p>
+        <section className="relative h-[60vh] flex items-center justify-center text-center text-foreground bg-background">
+            <InteractiveBackground />
+            <div className="relative z-10 container">
+                <h1 className="text-5xl md:text-7xl font-headline font-bold text-primary">Welcome to Scholar Suite</h1>
+                <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-foreground/80">Your all-in-one platform for academic excellence. Let's make learning smarter, not harder.</p>
                 <Button asChild size="lg" className="mt-8">
                     <Link href="#tools">
                         Get Started <ArrowRight className="ml-2 h-5 w-5" />
