@@ -13,17 +13,17 @@ export default function Footer() {
             <div className="col-span-1">
                 <h4 className="font-semibold mb-4">Quick Links</h4>
                 <ul className="space-y-2">
-                    <li><Link href="#" className="text-muted-foreground hover:text-primary">Home</Link></li>
-                    <li><Link href="#" className="text-muted-foreground hover:text-primary">Pricing</Link></li>
+                    <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary">Home</Link></li>
+                    <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary">Pricing</Link></li>
                 </ul>
             </div>
             <div className="col-span-1">
                 <h4 className="font-semibold mb-4">Company</h4>
                 <ul className="space-y-2">
-                    <li><Link href="#" className="text-muted-foreground hover:text-primary">About Us</Link></li>
-                    <li><Link href="#" className="text-muted-foreground hover:text-primary">Contact</Link></li>
-                    <li><Link href="#" className="text-muted-foreground hover:text-primary">Terms & Policies</Link></li>
-                    <li><Link href="#" className="text-muted-foreground hover:text-primary">Refund Policy</Link></li>
+                    <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary">About Us</Link></li>
+                    <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary">Contact</Link></li>
+                    <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary">Terms & Policies</Link></li>
+                    <li><Link href="#" className="text-sm text-muted-foreground hover:text-primary">Refund Policy</Link></li>
                 </ul>
             </div>
             <div className="col-span-1">
