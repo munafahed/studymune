@@ -2,39 +2,39 @@
   "placeholderImages": [
     {
       "id": "document-tools",
-      "description": "Abstract image of documents and text",
-      "imageUrl": "https://images.unsplash.com/photo-1626285526794-e6ca46c4b388?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxkb2N1bWVudCUyMHBhcGVyfGVufDB8fHx8MTc1ODY5ODk3NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "document paper"
+      "description": "A friendly image showing a person working on documents.",
+      "imageUrl": "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdHVkZW50cyUyMGNvbGxhYm9yYXRpb258ZW58MHx8fHwxNzU4Nzk3MjQzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students collaboration"
     },
     {
       "id": "study-tools",
-      "description": "Image of books and study materials",
-      "imageUrl": "https://images.unsplash.com/photo-1494752506380-096c49c33b8e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxib29rcyUyMHN0dWR5fGVufDB8fHx8MTc1ODczMTgzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "books study"
+      "description": "A group of students studying together in a library.",
+      "imageUrl": "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxzdHVkZW50cyUyMHN0dWR5aW5nfGVufDB8fHx8MTc1ODc5NzI0M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students studying"
     },
     {
       "id": "video-audio-tools",
-      "description": "Abstract image representing video and audio waves",
-      "imageUrl": "https://images.unsplash.com/photo-1595520467722-98c9fd0f8fbd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx2aWRlbyUyMGF1ZGlvfGVufDB8fHx8MTc1ODc5Njk2MXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "video audio"
+      "description": "A student wearing headphones and working on a laptop, representing audio/video tasks.",
+      "imageUrl": "https://images.unsplash.com/photo-1576778119293-b6399a7522bd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdHVkZW50JTIwd2l0aCUyMGhlYWRwaG9uZXN8ZW58MHx8fHwxNzU4Nzk3MjQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student headphones"
     },
     {
       "id": "presentation-tools",
-      "description": "Image of a presentation slide or a person presenting",
-      "imageUrl": "https://images.unsplash.com/photo-1737335503291-b937df4d3ce9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwcmVzZW50YXRpb24lMjBzbGlkZXxlbnwwfHx8fDE3NTg3Mjc2MDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "presentation slide"
+      "description": "Students collaborating on a presentation.",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-b413da4baf72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHVkZW50cyUyMHByZXNlbnRhdGlvbnxlbnwwfHx8fDE3NTg3OTcyNDR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students presentation"
     },
     {
       "id": "language-tools",
-      "description": "Abstract image representing multiple languages",
-      "imageUrl": "https://images.unsplash.com/photo-1707912770284-204eae809520?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8bGFuZ3VhZ2UlMjB0cmFuc2xhdGV8ZW58MHx8fHwxNzU4Nzk2OTYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "language translate"
+      "description": "A diverse group of students talking, representing language and communication.",
+      "imageUrl": "https://images.unsplash.com/photo-1531545514256-b1400bc00f31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkaXZlcnNlJTIwc3R1ZGVudHMlMjB0YWxraW5nfGVufDB8fHx8MTc1ODc5NzI0NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students talking"
     },
     {
       "id": "productivity-tools",
-      "description": "Image representing automation and productivity, like gears or a checklist",
-      "imageUrl": "https://images.unsplash.com/photo-1742163961842-393a43f4ea40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxhdXRvbWF0aW9uJTIwZ2VhcnxlbnwwfHx8fDE3NTg3OTY5NjF8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "automation gear"
+      "description": "A student organizing tasks on a board, showing productivity.",
+      "imageUrl": "https://images.unsplash.com/photo-1542744095-291d1f67b221?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwcGxhbm5pbmd8ZW58MHx8fHwxNzU4Nzk3MjQ0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "student planning"
     }
   ]
 }
