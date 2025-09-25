@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import Link from "next/link";
 
 const AiWriterToolCard = ({
   icon,
@@ -98,32 +99,12 @@ export default function DocumentToolsPage() {
 
   return (
     <div className="flex-1 p-4 sm:p-6 lg:p-8 bg-background">
-      <div className="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
-        <div className="relative w-full sm:w-auto flex-grow max-w-lg">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
-          <Input placeholder="Search for templates and documents..." className="pl-10" />
-        </div>
-        <div className="flex items-center gap-4">
-          <p className="text-sm text-muted-foreground">No Active Subscription</p>
-          <Button>
-            <Zap className="mr-2 h-4 w-4" /> Upgrade
-          </Button>
-          <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon">
-                <div className="w-6 h-6 rounded-full bg-muted" />
-            </Button>
-            <Button variant="ghost" size="icon">
-                <div className="w-6 h-6 rounded-full bg-muted" />
-            </Button>
-            <div className="w-8 h-8 rounded-full bg-primary" />
-          </div>
-        </div>
-      </div>
-
       <div className="mb-6">
-        <Button variant="link" className="text-muted-foreground p-0 h-auto">
-          <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to dashboard
+        <Button variant="link" className="text-muted-foreground p-0 h-auto" asChild>
+          <Link href="/dashboard">
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back to dashboard
+          </Link>
         </Button>
         <h1 className="text-3xl font-bold mt-2">AI Writer</h1>
         <p className="text-muted-foreground">Text Generator & AI Copywriting Assistant</p>

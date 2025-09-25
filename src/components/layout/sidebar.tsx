@@ -20,9 +20,18 @@ import {
   ImageIcon,
   Clapperboard,
   ChevronLeft,
+  GraduationCap,
+  Mic,
+  Instagram,
+  AppWindow,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+
+const userNav = [
+    { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { href: "#", label: "Documents", icon: FileText },
+];
 
 const studyTools = [
   { href: "/dashboard/document-tools", label: "AI Study Tools", icon: BookOpen },
@@ -41,8 +50,46 @@ const studyTools = [
 
 const imageTools = [
     { href: "#", label: "AI Image", icon: ImageIcon },
-    { href: "#", label: "AI Video", icon: Clapperboard }
+    { href: "#", label: "AI Photo Studio", icon: Clapperboard },
+    { href: "#", label: "AI Avatar Videos", icon: Clapperboard }
 ];
+
+const voiceTools = [
+    { href: "#", label: "AI Speech to Text", icon: Mic },
+    { href: "#", label: "AI Voiceover", icon: Mic }
+];
+
+const communityApps = [
+    { href: "#", label: "Android App", icon: AppWindow },
+    { href: "#", label: "Instagram", icon: Instagram }
+];
+
+const NavList = ({ title, items }: { title: string, items: {href: string, label: string, icon: React.ElementType}[] }) => {
+    const pathname = usePathname();
+    return (
+        <div>
+            <h2 className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">{title}</h2>
+            <ul className="space-y-1">
+                {items.map((item) => (
+                    <li key={item.href}>
+                        <Link
+                          href={item.href}
+                          className={cn(
+                            "flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-md transition-colors",
+                            pathname === item.href
+                              ? "bg-primary/10 text-primary"
+                              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+                          )}
+                        >
+                            <item.icon className="h-5 w-5" />
+                            <span>{item.label}</span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    );
+};
 
 
 export default function Sidebar() {
@@ -52,7 +99,7 @@ export default function Sidebar() {
     <aside className="w-64 flex-shrink-0 bg-card border-r flex flex-col">
         <div className="h-16 border-b px-6 flex items-center justify-between">
             <div className="flex items-center">
-                <div className="w-8 h-8 bg-primary rounded-lg mr-2"></div>
+                <GraduationCap className="h-8 w-8 text-primary mr-2"/>
                 <h1 className="text-lg font-bold">Student AI</h1>
             </div>
             <Button variant="ghost" size="icon">
@@ -60,65 +107,11 @@ export default function Sidebar() {
             </Button>
         </div>
       <nav className="flex-1 p-4 space-y-4 overflow-y-auto">
-        <div>
-            <h2 className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">User</h2>
-            <ul className="space-y-1">
-                <li>
-                    <Link href="#" className="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground">
-                        <LayoutDashboard className="h-5 w-5" />
-                        <span>Dashboard</span>
-                    </Link>
-                </li>
-                <li>
-                    <Link href="#" className="flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-md text-muted-foreground hover:bg-secondary hover:text-foreground">
-                        <FileText className="h-5 w-5" />
-                        <span>Documents</span>
-                    </Link>
-                </li>
-            </ul>
-        </div>
-        <div>
-          <h2 className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Study Tools</h2>
-          <ul className="space-y-1">
-            {studyTools.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={cn(
-                    "flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-md transition-colors",
-                    pathname === item.href
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                  )}
-                >
-                  <item.icon className="h-5 w-5" />
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2 className="px-4 text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">Image and Studio Tools</h2>
-          <ul className="space-y-1">
-            {imageTools.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className={cn(
-                    "flex items-center gap-3 px-4 py-2 text-sm font-medium rounded-md transition-colors",
-                    pathname === item.href
-                      ? "bg-primary/10 text-primary"
-                      : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-                  )}
-                >
-                  <item.icon className="h-5 w-5" />
-                  <span>{item.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <NavList title="User" items={userNav} />
+        <NavList title="Study Tools" items={studyTools} />
+        <NavList title="Image and Studio Tools" items={imageTools} />
+        <NavList title="AI Voice Tools" items={voiceTools} />
+        <NavList title="Community & Apps" items={communityApps} />
       </nav>
     </aside>
   );
