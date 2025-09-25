@@ -1,6 +1,19 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '../theme-toggle';
+import { useUser } from '@/firebase';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  DropdownMenuGroup,
+} from "@/components/ui/dropdown-menu"
+import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar';
+import { LogOut, User } from 'lucide-react';
+import { getAuth, signOut } from 'firebase/auth';
 
 const StudyMuneLogo = () => (
     <svg
@@ -22,6 +35,67 @@ const StudyMuneLogo = () => (
     </svg>
   );
 
+  const UserNav = () => {
+    const { user, isLoading } = useUser();
+    
+    if (isLoading) {
+        return null;
+    }
+
+    if (!user) {
+        return (
+            <>
+                <Button variant="ghost" asChild>
+                    <Link href="/login">Log In</Link>
+                </Button>
+                <Button asChild>
+                    <Link href="/signup">Sign Up</Link>
+                </Button>
+            </>
+        )
+    }
+
+    const handleSignOut = async () => {
+        const auth = getAuth();
+        await signOut(auth);
+    }
+
+    return (
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage src={user.photoURL || undefined} alt={user.displayName || user.email || ''} />
+                        <AvatarFallback>{user.email?.[0].toUpperCase()}</AvatarFallback>
+                    </Avatar>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56" align="end" forceMount>
+                <DropdownMenuLabel className="font-normal">
+                    <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-medium leading-none">{user.displayName || 'User'}</p>
+                        <p className="text-xs leading-none text-muted-foreground">
+                            {user.email}
+                        </p>
+                    </div>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                    <DropdownMenuItem>
+                        <User className="mr-2 h-4 w-4" />
+                        <span>Profile</span>
+                    </DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleSignOut}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Log out</span>
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
+    )
+  }
+
 export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -34,18 +108,13 @@ export default function Header() {
         </div>
         <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
             <Link href="/" className="transition-colors hover:text-primary text-primary/80 font-semibold">Home</Link>
+            <Link href="/dashboard/document-tools" className="transition-colors hover:text-primary text-foreground/60">Tools</Link>
             <Link href="#" className="transition-colors hover:text-primary text-foreground/60">Pricing</Link>
             <Link href="#" className="transition-colors hover:text-primary text-foreground/60">About</Link>
-            <Link href="#" className="transition-colors hover:text-primary text-foreground/60">Contact</Link>
         </nav>
         <div className="flex items-center justify-end space-x-2">
             <ThemeToggle />
-            <Button variant="ghost" asChild>
-              <Link href="#">Log In</Link>
-            </Button>
-            <Button asChild className="bg-red-700 hover:bg-red-800 text-white">
-              <Link href="#">Sign Up</Link>
-            </Button>
+            <UserNav />
         </div>
       </div>
     </header>

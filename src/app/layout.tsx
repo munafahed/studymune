@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Inter, Poppins } from 'next/font/google';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
+import { FirebaseClientProvider } from '@/firebase';
 
 const fontHeadline = Poppins({
   subsets: ['latin'],
@@ -42,7 +43,9 @@ export default function RootLayout({
             enableSystem
             disableTransitionOnChange
         >
-            {children}
+            <FirebaseClientProvider>
+                {children}
+            </FirebaseClientProvider>
             <Toaster />
         </ThemeProvider>
       </body>
