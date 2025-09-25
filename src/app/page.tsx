@@ -1,49 +1,172 @@
-import { ArrowRight } from 'lucide-react';
-import Link from 'next/link';
+import ToolCard from '@/components/tool-card';
+import {
+  FileText,
+  FileJson2,
+  BookText,
+  Quote,
+  Languages,
+  HelpCircle,
+  Share2,
+  Lightbulb,
+  Calculator,
+  ListChecks,
+  CalendarClock,
+  Mic2,
+  Radio,
+  Presentation,
+  Brush,
+  Combine,
+  FileOutput,
+  AlarmClock,
+  Clock,
+  FileUp,
+} from 'lucide-react';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
-import { Button } from '@/components/ui/button';
+
+const tools = [
+  {
+    title: 'File Summarization',
+    description: 'Upload a file and get a concise summary. Supports short, medium, and long formats.',
+    href: '/dashboard/summarize',
+    icon: <FileText className="h-6 w-6" />,
+  },
+  {
+    title: 'Text to PDF',
+    description: 'Convert your text into a downloadable PDF document instantly.',
+    href: '/dashboard/text-to-pdf',
+    icon: <FileJson2 className="h-6 w-6" />,
+  },
+  {
+    title: 'Essay / Report Generator',
+    description: 'Generate a short or detailed essay/report from text or a file.',
+    href: '/dashboard/essay-generator',
+    icon: <BookText className="h-6 w-6" />,
+  },
+  {
+    title: 'Citation Generator',
+    description: 'Create citations in various styles like APA, MLA, and more.',
+    href: '/dashboard/citation-generator',
+    icon: <Quote className="h-6 w-6" />,
+  },
+  {
+    title: 'Multi-language Summarization',
+    description: 'Summarize text from one language to another effortlessly.',
+    href: '/dashboard/multi-language-summary',
+    icon: <Languages className="h-6 w-6" />,
+  },
+  {
+    title: 'Question Generation',
+    description: 'Generate insightful questions from any text or document.',
+    href: '/dashboard/question-generator',
+    icon: <HelpCircle className="h-6 w-6" />,
+  },
+  {
+    title: 'Flashcard Generator',
+    description: 'Create interactive flashcards from your notes for effective learning.',
+    href: '/dashboard/flashcard-generator',
+    icon: <Lightbulb className="h-6 w-6" />,
+  },
+  {
+    title: 'Mind Map Generator',
+    description: 'Visualize your ideas by generating an interactive mind map.',
+    href: '/dashboard/mind-map-generator',
+    icon: <Share2 className="h-6 w-6" />,
+  },
+  {
+    title: 'GPA Calculator',
+    description: 'Calculate your Grade Point Average based on grades and credits.',
+    href: '/dashboard/gpa-calculator',
+    icon: <Calculator className="h-6 w-6" />,
+  },
+  {
+    title: 'Quiz Generator',
+    description: 'Create quizzes with multiple-choice or true/false questions from text.',
+    href: '/dashboard/quiz-generator',
+    icon: <ListChecks className="h-6 w-6" />,
+  },
+  {
+    title: 'Study Plan Creator',
+    description: 'Organize your study schedule by inputting subjects and deadlines.',
+    href: '/dashboard/study-plan-creator',
+    icon: <CalendarClock className="h-6 w-6" />,
+  },
+  {
+    title: 'Lecture Transcription',
+    description: 'Upload an audio lecture and receive a full text transcript.',
+    href: '/dashboard/transcription',
+    icon: <Mic2 className="h-6 w-6" />,
+  },
+  {
+    title: 'Audio Summarization',
+    description: 'Get a quick summary from any audio file you upload.',
+    href: '/dashboard/audio-summary',
+    icon: <FileUp className="h-6 w-6" />,
+  },
+  {
+    title: 'Podcast Summarizer',
+    description: 'Summarize your favorite podcasts using a URL or file upload.',
+    href: '/dashboard/podcast-summarizer',
+    icon: <Radio className="h-6 w-6" />,
+  },
+  {
+    title: 'Presentation Generator',
+    description: 'Generate a presentation with a specified number of slides.',
+    href: '/dashboard/presentation-generator',
+    icon: <Presentation className="h-6 w-6" />,
+  },
+  {
+    title: 'Slide Designer / Template Generator',
+    description: 'Choose from various templates to design your presentation slides.',
+    href: '/dashboard/slide-designer',
+    icon: <Brush className="h-6 w-6" />,
+  },
+  {
+    title: 'Unified Language Tools',
+    description: 'Correct grammar, rewrite, or translate your text all in one place.',
+    href: '/dashboard/language-tools',
+    icon: <Combine className="h-6 w-6" />,
+  },
+  {
+    title: 'Export to Multiple Formats',
+    description: 'Export your content to PDF, Word, TXT, or Markdown formats.',
+    href: '/dashboard/export',
+    icon: <FileOutput className="h-6 w-6" />,
+  },
+  {
+    title: 'Content Scheduler / Reminder',
+    description: 'Schedule your tasks and set reminders to stay on track.',
+    href: '/dashboard/scheduler',
+    icon: <AlarmClock className="h-6 w-6" />,
+  },
+  {
+    title: 'Student Timer / Countdown',
+    description: 'Use a timer with various designs to focus on your studies.',
+    href: '/dashboard/timer',
+    icon: <Clock className="h-6 w-6" />,
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1">
-        <section className="text-center py-20 px-4 bg-secondary/30">
-          <h1 className="font-headline text-5xl md:text-7xl font-bold text-primary mb-4">
-            Welcome to Scholar Suite
-          </h1>
-          <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Your all-in-one platform for academic productivity. From summarizing files to generating presentations, we've got the tools to help you succeed.
-          </p>
-          <Button asChild size="lg">
-            <Link href="/dashboard">
-              Get Started <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-          </Button>
-        </section>
-        <section className="py-16 px-4">
-            <div className="container mx-auto">
-                <div className="text-center mb-12">
-                    <h2 className="font-headline text-4xl font-bold">A Glimpse of Our Tools</h2>
-                    <p className="text-muted-foreground mt-2">The right tools to streamline your academic journey.</p>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div className="p-6 rounded-lg border bg-card text-card-foreground shadow-sm">
-                        <h3 className="text-xl font-bold text-primary mb-2">AI Summarizer</h3>
-                        <p className="text-muted-foreground">Condense long documents into key points instantly.</p>
-                    </div>
-                    <div className="p-6 rounded-lg border bg-card text-card-foreground shadow-sm">
-                        <h3 className="text-xl font-bold text-primary mb-2">Citation Generator</h3>
-                        <p className="text-muted-foreground">Create accurate citations in APA, MLA, and more.</p>
-                    </div>
-                    <div className="p-6 rounded-lg border bg-card text-card-foreground shadow-sm">
-                        <h3 className="text-xl font-bold text-primary mb-2">Presentation AI</h3>
-                        <p className="text-muted-foreground">Generate complete presentations from your notes.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <main className="flex-1 container py-8">
+        <div className="mb-8">
+          <h1 className="font-headline text-4xl font-bold text-primary">Your Academic Toolkit</h1>
+          <p className="text-muted-foreground mt-2">All the tools you need for success, in one place.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {tools.map((tool) => (
+            <ToolCard
+              key={tool.title}
+              title={tool.title}
+              description={tool.description}
+              href={tool.href}
+              icon={tool.icon}
+            />
+          ))}
+        </div>
       </main>
       <Footer />
     </div>
