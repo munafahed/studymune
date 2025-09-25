@@ -8,12 +8,12 @@ import { getFirestore, type Firestore, collection, onSnapshot, doc, type Documen
 
 // We'll replace this with the actual config later
 const firebaseConfig = {
-    apiKey: "...",
-    authDomain: "...",
-    projectId: "...",
-    storageBucket: "...",
-    messagingSenderId: "...",
-    appId: "..."
+  "projectId": "studio-3877062640-1afd2",
+  "appId": "1:22079065437:web:3c428f5ff06dd0ea6dacb4",
+  "apiKey": "AIzaSyBDPIZxIWNoZ0KOJY1fzQNYOWw6lEAJlrI",
+  "authDomain": "studio-3877062640-1afd2.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "22079065437"
 };
 
 type FirebaseContextValue = {
