@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { Loader2, AlertCircle, Copy, BookCheck } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { Textarea } from '@/components/ui/textarea';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { generateCitation } from '@/ai/flows/citation-generator';
 
 const citationStyles = ["APA 7th", "MLA 9th", "Chicago 17th", "Harvard"];
 
@@ -30,12 +32,18 @@ export default function CitationGeneratorPage() {
     setIsLoading(true);
     setGeneratedCitation('');
 
-    // Simulate AI generation
-    setTimeout(() => {
-      const citation = `Smith, J. (2023). The Art of Citation. Journal of Academic Excellence, 42(1), 1-15. Retrieved from ${sourceUrl}`;
-      setGeneratedCitation(citation);
-      setIsLoading(false);
-    }, 1500);
+    try {
+        const result = await generateCitation({
+            sourceUrl,
+            citationStyle,
+        });
+        setGeneratedCitation(result.citation);
+    } catch (e) {
+        console.error(e);
+        setError('Failed to generate citation. Please check the URL and try again.');
+    } finally {
+        setIsLoading(false);
+    }
   };
 
   const handleCopy = () => {
@@ -80,10 +88,6 @@ export default function CitationGeneratorPage() {
                 </SelectContent>
               </Select>
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading || !sourceUrl.trim()}>
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <BookCheck className="mr-2 h-4 w-4" />}
-              {isLoading ? 'Generating...' : 'Generate Citation'}
-            </Button>
             {error && (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
@@ -91,6 +95,10 @@ export default function CitationGeneratorPage() {
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
+            <Button type="submit" className="w-full" disabled={isLoading || !sourceUrl.trim()}>
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <BookCheck className="mr-2 h-4 w-4" />}
+              {isLoading ? 'Generating...' : 'Generate Citation'}
+            </Button>
           </CardContent>
         </form>
         {generatedCitation && (
