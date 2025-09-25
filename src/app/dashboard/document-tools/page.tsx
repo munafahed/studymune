@@ -24,6 +24,8 @@ import {
   Zap,
   Languages,
   Combine,
+  ScanSearch,
+  Wand2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,6 +91,8 @@ const tools = [
     { id: 'article', href: '/dashboard/essay-generator', icon: <BookOpen className="w-6 h-6" />, title: 'Article Generator', description: 'Instantly create unique articles on any topic. Boost engagement, improve SEO, and save time.', category: 'Writing & Content', isFavorite: false },
     { id: 'multi-language-summary', href: '/dashboard/multi-language-summary', icon: <Languages className="w-6 h-6" />, title: 'Multi-language Summary', description: 'Summarize text from one language to another.', category: 'Writing & Content', isFavorite: false },
     { id: 'language-tools', href: '/dashboard/language-tools', icon: <Combine className="w-6 h-6" />, title: 'Unified Language Tools', description: 'Grammar check, rewrite, or translate text.', category: 'Writing & Content', isFavorite: false },
+    { id: 'ai_detector', href: '/dashboard/ai-detector', icon: <ScanSearch className="w-6 h-6" />, title: 'AI Detector', description: 'Analyze text to determine the probability of AI-generated content.', category: 'Academic & Education', isFavorite: true },
+    { id: 'regenerate_text', href: '/dashboard/regenerate-text', icon: <Wand2 className="w-6 h-6" />, title: 'Regenerate Text', description: 'Rewrite text to sound more natural and human-like.', category: 'Writing & Content', isFavorite: true },
     { id: 'product_name', href: '#', icon: <Type className="w-6 h-6" />, title: 'Product Name Generator', description: 'Create catchy product names with ease. Attract customers and boost sales effortlessly.', category: 'Business', isFavorite: false },
     { id: 'blog_post', href: '#', icon: <Megaphone className="w-6 h-6" />, title: 'Blog Post Ideas', description: 'Unlock your creativity with unique blog post ideas. Generate endless inspiration and take your content to the next level.', category: 'Writing & Content', isFavorite: true },
     { id: 'instagram_captions', href: '#', icon: <Palette className="w-6 h-6" />, title: 'Instagram Captions', description: 'Elevate your Instagram game with captivating captions. Generate unique captions that engage followers and increase your reach.', category: 'Social Media', isFavorite: false },
