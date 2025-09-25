@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="border-t">
       <div className="container flex items-center justify-center py-4">
         <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Scholar Suite. All rights reserved.
+          © {new Date().getFullYear()} Qivra. All rights reserved.
         </p>
       </div>
     </footer>
