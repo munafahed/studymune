@@ -22,10 +22,10 @@ type TimerMode = 'pomodoro' | 'shortBreak' | 'longBreak';
 type UiStyle = 'classic' | 'fun' | 'focused';
 
 const themeOptions = [
-  { value: 'calm-city', label: 'Calm City', imageId: 'timer-calm-city' },
-  { value: 'rainy-day', label: 'Rainy Day', imageId: 'timer-rainy-day' },
-  { value: 'cherry-blossom', label: 'Cherry Blossom', imageId: 'timer-cherry-blossom' },
-  { value: 'peaceful-ocean', label: 'Peaceful Ocean', imageId: 'timer-peaceful-ocean' },
+  { value: 'timer-calm-city', label: 'Calm City' },
+  { value: 'timer-rainy-day', label: 'Rainy Day' },
+  { value: 'timer-cherry-blossom', label: 'Cherry Blossom' },
+  { value: 'timer-peaceful-ocean', label: 'Peaceful Ocean' },
 ];
 
 export default function TimerPage() {
@@ -109,7 +109,7 @@ export default function TimerPage() {
     }
   };
   
-  const selectedThemeImage = PlaceHolderImages.find(img => img.id === themeOptions.find(t => t.value === theme)?.imageId);
+  const selectedThemeImage = PlaceHolderImages.find(img => img.id === theme);
 
   const timerUI = (
      <div className="relative w-full h-full flex flex-col items-center justify-center text-white p-4">
@@ -119,6 +119,7 @@ export default function TimerPage() {
                 alt={selectedThemeImage.description}
                 fill
                 className="absolute inset-0 -z-10 object-cover brightness-75"
+                unoptimized
             />
         )}
         <div className={cn("p-8 rounded-2xl w-full max-w-2xl flex flex-col items-center transition-colors duration-300", 
@@ -242,5 +243,3 @@ export default function TimerPage() {
     </div>
   );
 }
-
-    
