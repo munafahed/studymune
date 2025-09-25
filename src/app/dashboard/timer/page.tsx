@@ -1,31 +1,38 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Play, Pause, RotateCcw, Coffee, Maximize, Minimize } from 'lucide-react';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Play, Pause, RotateCcw, Settings, Maximize, Minimize } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover"
+import { Label } from '@/components/ui/label';
+import { Input } from '@/components/ui/input';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import Image from 'next/image';
 
-type Theme = 'default' | 'rain' | 'girly' | 'calm' | 'focus';
+type TimerMode = 'pomodoro' | 'shortBreak' | 'longBreak';
 
-const themeOptions: { value: Theme; label: string; colors: string }[] = [
-  { value: 'default', label: 'Default', colors: 'text-primary' },
-  { value: 'rain', label: 'Rainy Day', colors: 'text-blue-400' },
-  { value: 'girly', label: 'Rose Petal', colors: 'text-pink-400' },
-  { value: 'calm', label: 'Ocean Calm', colors: 'text-cyan-400' },
-  { value: 'focus', label: 'Deep Focus', colors: 'text-purple-400' },
+const themeOptions = [
+  { value: 'calm-city', label: 'Calm City', imageId: 'timer-calm-city' },
+  { value: 'rainy-day', label: 'Rainy Day', imageId: 'timer-rainy-day' },
+  { value: 'cherry-blossom', label: 'Cherry Blossom', imageId: 'timer-cherry-blossom' },
+  { value: 'peaceful-ocean', label: 'Peaceful Ocean', imageId: 'timer-peaceful-ocean' },
 ];
 
 export default function TimerPage() {
-  const [initialMinutes, setInitialMinutes] = useState(25);
-  const [seconds, setSeconds] = useState(initialMinutes * 60);
+  const [mode, setMode] = useState<TimerMode>('pomodoro');
+  const [initialMinutes, setInitialMinutes] = useState({ pomodoro: 25, shortBreak: 5, longBreak: 15 });
+  const [seconds, setSeconds] = useState(initialMinutes.pomodoro * 60);
   const [isActive, setIsActive] = useState(false);
-  const [theme, setTheme] = useState<Theme>('default');
+  const [theme, setTheme] = useState(themeOptions[0].value);
   const [isFullScreen, setIsFullScreen] = useState(false);
+  
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const { toast } = useToast();
 
@@ -47,8 +54,9 @@ export default function TimerPage() {
       intervalRef.current = setInterval(() => {
         setSeconds(s => s - 1);
       }, 1000);
-    } else if (seconds === 0 && isActive) {
+    } else if (seconds <= 0 && isActive) {
         handleTimeUp();
+        setSeconds(0);
     } else {
       if (intervalRef.current) clearInterval(intervalRef.current);
     }
@@ -58,17 +66,16 @@ export default function TimerPage() {
   }, [isActive, seconds, handleTimeUp]);
   
   useEffect(() => {
-    // Request notification permission on component mount
     if (Notification.permission !== "denied") {
         Notification.requestPermission();
     }
   }, []);
 
-  const setTimer = (minutes: number) => {
+  const switchMode = (newMode: TimerMode) => {
+    setMode(newMode);
     setIsActive(false);
-    setInitialMinutes(minutes);
-    setSeconds(minutes * 60);
-  };
+    setSeconds(initialMinutes[newMode] * 60);
+  }
 
   const toggleTimer = () => {
     if (seconds > 0) {
@@ -77,119 +84,118 @@ export default function TimerPage() {
   };
 
   const resetTimer = () => {
-    setTimer(initialMinutes);
+    setIsActive(false);
+    setSeconds(initialMinutes[mode] * 60);
   };
   
-  const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newMinutes = parseInt(e.target.value, 10);
-    if (!isNaN(newMinutes) && newMinutes > 0) {
-        if(!isActive) {
-            setTimer(newMinutes);
-        } else {
-            setInitialMinutes(newMinutes);
-        }
-    }
-  };
-
   const formatTime = (totalSeconds: number) => {
     const mins = Math.floor(totalSeconds / 60);
     const secs = totalSeconds % 60;
     return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
   };
-
-  const progress = (seconds / (initialMinutes * 60)) * 100;
-  const selectedThemeColors = themeOptions.find(t => t.value === theme)?.colors || 'text-primary';
+  
+  const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>, modeToChange: TimerMode) => {
+    const newMinutes = parseInt(e.target.value, 10);
+    if (!isNaN(newMinutes) && newMinutes > 0) {
+        const newInitialMinutes = { ...initialMinutes, [modeToChange]: newMinutes };
+        setInitialMinutes(newInitialMinutes);
+        if(mode === modeToChange && !isActive) {
+            setSeconds(newMinutes * 60);
+        }
+    }
+  };
+  
+  const selectedThemeImage = PlaceHolderImages.find(img => img.id === themeOptions.find(t => t.value === theme)?.imageId);
 
   const timerUI = (
-    <Card className={cn("w-full max-w-md text-center transition-colors duration-500", 
-        isFullScreen ? 'bg-background/90 backdrop-blur-sm border-0 shadow-2xl' : '')}>
-        <CardHeader>
-          <CardTitle className="font-headline text-3xl">Student Timer</CardTitle>
-          <CardDescription>Focus on your studies with a simple countdown timer.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-8">
-            <div className={cn("flex justify-center items-center gap-4", isFullScreen ? 'flex-col sm:flex-row' : '')}>
-                <div className="flex items-center gap-2">
-                    <Label htmlFor="minutes">Minutes:</Label>
-                    <Input 
-                        type="number"
-                        id="minutes"
-                        value={initialMinutes}
-                        onChange={handleTimeChange}
-                        className="w-24 text-center text-lg"
-                        disabled={isActive}
-                    />
-                </div>
-                 <div className="flex items-center gap-2">
-                    <Label htmlFor="theme">Theme:</Label>
-                    <Select value={theme} onValueChange={(value: Theme) => setTheme(value)}>
-                        <SelectTrigger id="theme" className="w-[150px]">
-                            <SelectValue placeholder="Select theme" />
-                        </SelectTrigger>
-                        <SelectContent>
-                            {themeOptions.map(option => (
-                                <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>
-                            ))}
-                        </SelectContent>
-                    </Select>
-                 </div>
+     <div className="relative w-full h-full flex flex-col items-center justify-center text-white p-4">
+        {selectedThemeImage && (
+            <Image
+                src={selectedThemeImage.imageUrl}
+                alt={selectedThemeImage.description}
+                layout="fill"
+                objectFit="cover"
+                className="absolute inset-0 -z-10 brightness-75"
+            />
+        )}
+        <div className="bg-black/20 backdrop-blur-sm p-8 rounded-2xl w-full max-w-2xl flex flex-col items-center">
+            <div className="flex gap-2 mb-8">
+                <Button variant={mode === 'pomodoro' ? 'secondary' : 'ghost'} className="rounded-full" onClick={() => switchMode('pomodoro')}>Pomodoro</Button>
+                <Button variant={mode === 'shortBreak' ? 'secondary' : 'ghost'} className="rounded-full" onClick={() => switchMode('shortBreak')}>Short Break</Button>
+                <Button variant={mode === 'longBreak' ? 'secondary' : 'ghost'} className="rounded-full" onClick={() => switchMode('longBreak')}>Long Break</Button>
             </div>
-          <div className="relative h-64 w-64 mx-auto">
-            <svg className="absolute inset-0" viewBox="0 0 100 100">
-                <circle className="stroke-current text-secondary" strokeWidth="5" cx="50" cy="50" r="45" fill="transparent"></circle>
-                <circle
-                    className={cn("stroke-current transition-all duration-500", selectedThemeColors)}
-                    strokeWidth="5"
-                    cx="50"
-                    cy="50"
-                    r="45"
-                    fill="transparent"
-                    strokeDasharray="282.74"
-                    strokeDashoffset={282.74 - (progress / 100) * 282.74}
-                    transform="rotate(-90 50 50)"
-                ></circle>
-            </svg>
-            <div className="absolute inset-0 flex items-center justify-center">
-                <h2 className="text-5xl font-mono font-bold">{formatTime(seconds)}</h2>
+
+            <h1 className="text-8xl md:text-9xl font-bold font-mono tracking-tighter mb-8">
+                {formatTime(seconds)}
+            </h1>
+
+            <div className="flex items-center gap-4">
+                <Button onClick={toggleTimer} size="lg" className="rounded-full h-16 w-32 text-2xl bg-white text-primary hover:bg-gray-200">
+                    {isActive ? <Pause /> : <Play />}
+                    <span className="ml-2">{isActive ? 'Pause' : 'Start'}</span>
+                </Button>
+                <Button onClick={resetTimer} variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-white/20">
+                    <RotateCcw className="h-6 w-6" />
+                </Button>
+                <Popover>
+                    <PopoverTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-12 w-12 rounded-full hover:bg-white/20">
+                            <Settings className="h-6 w-6" />
+                        </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-80">
+                        <div className="grid gap-4">
+                            <div className="space-y-2">
+                                <h4 className="font-medium leading-none">Settings</h4>
+                                <p className="text-sm text-muted-foreground">
+                                Adjust your timer durations.
+                                </p>
+                            </div>
+                            <div className="grid gap-2">
+                                <div className="grid grid-cols-3 items-center gap-4">
+                                <Label htmlFor="pomodoro">Pomodoro</Label>
+                                <Input id="pomodoro" type="number" value={initialMinutes.pomodoro} onChange={(e) => handleTimeChange(e, 'pomodoro')} className="col-span-2 h-8" />
+                                </div>
+                                <div className="grid grid-cols-3 items-center gap-4">
+                                <Label htmlFor="shortBreak">Short Break</Label>
+                                <Input id="shortBreak" type="number" value={initialMinutes.shortBreak} onChange={(e) => handleTimeChange(e, 'shortBreak')} className="col-span-2 h-8" />
+                                </div>
+                                <div className="grid grid-cols-3 items-center gap-4">
+                                <Label htmlFor="longBreak">Long Break</Label>
+                                <Input id="longBreak" type="number" value={initialMinutes.longBreak} onChange={(e) => handleTimeChange(e, 'longBreak')} className="col-span-2 h-8" />
+                                </div>
+                            </div>
+                            <div className="space-y-2">
+                                <h4 className="font-medium leading-none">Theme</h4>
+                                <div className="grid grid-cols-2 gap-2">
+                                    {themeOptions.map(option => (
+                                        <Button key={option.value} variant={theme === option.value ? 'secondary' : 'ghost'} onClick={() => setTheme(option.value)}>{option.label}</Button>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </PopoverContent>
+                </Popover>
             </div>
-          </div>
-        </CardContent>
-        <CardFooter className="flex flex-col gap-4">
-            <div className="flex justify-center gap-4">
-                <Button onClick={toggleTimer} size="lg" className="w-32">
-                    {isActive ? <Pause className="mr-2 h-5 w-5" /> : <Play className="mr-2 h-5 w-5" />}
-                    {isActive ? 'Pause' : 'Start'}
-                </Button>
-                <Button onClick={resetTimer} variant="outline" size="lg">
-                    <RotateCcw className="mr-2 h-5 w-5" />
-                    Reset
-                </Button>
-            </div>
-            <div className="flex justify-center gap-2">
-                <Button onClick={() => setTimer(5)} variant="ghost" size="sm">
-                    <Coffee className="mr-2 h-4 w-4" /> Short Break (5m)
-                </Button>
-                <Button onClick={() => setTimer(15)} variant="ghost" size="sm">
-                    <Coffee className="mr-2 h-4 w-4" /> Long Break (15m)
-                </Button>
-            </div>
-        </CardFooter>
-      </Card>
+        </div>
+    </div>
   );
 
   return (
-    <div className={cn("flex justify-center", isFullScreen ? 'fixed inset-0 bg-background/80 backdrop-blur-sm z-50 items-center' : '')}>
-      {!isFullScreen ? (
-        <Button onClick={() => setIsFullScreen(true)} variant="outline" size="icon" className="absolute top-24 right-4 z-10">
-            <Maximize className="h-4 w-4"/>
-            <span className="sr-only">Full Screen</span>
-        </Button>
-      ) : (
-         <Button onClick={() => setIsFullScreen(false)} variant="outline" size="icon" className="absolute top-4 right-4 z-50">
-            <Minimize className="h-4 w-4"/>
-            <span className="sr-only">Exit Full Screen</span>
-        </Button>
-      )}
+    <div className={cn("flex justify-center h-full w-full", isFullScreen ? 'fixed inset-0 bg-background z-50 items-center' : 'relative')}>
+      <div className="absolute top-4 right-4 z-10">
+        {!isFullScreen ? (
+            <Button onClick={() => setIsFullScreen(true)} variant="ghost" size="icon" className="text-white hover:bg-white/20 hover:text-white">
+                <Maximize className="h-5 w-5"/>
+                <span className="sr-only">Full Screen</span>
+            </Button>
+        ) : (
+            <Button onClick={() => setIsFullScreen(false)} variant="ghost" size="icon" className="text-white hover:bg-white/20 hover:text-white">
+                <Minimize className="h-5 w-5"/>
+                <span className="sr-only">Exit Full Screen</span>
+            </Button>
+        )}
+      </div>
       {timerUI}
     </div>
   );
