@@ -7,6 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { Loader2, Presentation, AlertCircle } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 
 export default function PresentationGeneratorPage() {
   const [topic, setTopic] = useState('');
@@ -67,10 +68,6 @@ export default function PresentationGeneratorPage() {
                 disabled={isLoading}
               />
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading || !topic.trim()}>
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Presentation className="mr-2 h-4 w-4" />}
-              {isLoading ? 'Generating...' : 'Generate Presentation'}
-            </Button>
             {error && (
               <Alert variant="destructive">
                 <AlertCircle className="h-4 w-4" />
@@ -79,6 +76,12 @@ export default function PresentationGeneratorPage() {
               </Alert>
             )}
           </CardContent>
+          <CardFooter>
+            <Button type="submit" className="w-full" disabled={isLoading || !topic.trim()}>
+              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Presentation className="mr-2 h-4 w-4" />}
+              {isLoading ? 'Generating...' : 'Generate Presentation'}
+            </Button>
+          </CardFooter>
         </form>
         {generatedSlides && (
           <CardFooter className="flex-col items-start gap-4 pt-4 border-t">
