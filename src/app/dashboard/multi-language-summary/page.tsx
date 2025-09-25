@@ -1,14 +1,11 @@
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import MultiLanguageSummaryForm from "@/components/tools/multi-language-summary-form";
 
-export default function ComingSoonPage() {
-  return (
-    <div className="flex items-center justify-center h-full">
-      <Card className="w-full max-w-md text-center">
-        <CardHeader>
-          <CardTitle className="font-headline text-3xl">Coming Soon!</CardTitle>
-          <CardDescription>This tool is under construction. Please check back later.</CardDescription>
-        </CardHeader>
-      </Card>
-    </div>
-  );
+export default function MultiLanguageSummaryPage() {
+    return (
+        <div className="flex justify-center">
+            <div className="w-full max-w-2xl">
+                <MultiLanguageSummaryForm />
+            </div>
+        </div>
+    );
 }
