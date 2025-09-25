@@ -30,38 +30,38 @@ import { Button } from "@/components/ui/button";
 
 const userNav = [
     { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-    { href: "#", label: "Documents", icon: FileText },
+    { href: "/dashboard/documents", label: "Documents", icon: FileText },
 ];
 
 const studyTools = [
   { href: "/dashboard/document-tools", label: "AI Study Tools", icon: BookOpen },
-  { href: "#", label: "24/7 AI Teachers", icon: MessageSquare },
-  { href: "#", label: "Project Topic Generator", icon: FlaskConical },
-  { href: "#", label: "AI YouTube", icon: Youtube },
-  { href: "#", label: "AI File Chat", icon: FileJson },
-  { href: "#", label: "AI Vision", icon: Eye },
-  { href: "#", label: "AI Editor", icon: PenSquare },
-  { href: "#", label: "AI Detector", icon: ScanSearch },
-  { href: "#", label: "AI Plagiarism", icon: BookCopy },
-  { href: "#", label: "AI Article Wizard", icon: Wand2 },
-  { href: "#", label: "SEO Tool", icon: ListTodo },
-  { href: "#", label: "AI Code", icon: Code },
+  { href: "#ai-teachers", label: "24/7 AI Teachers", icon: MessageSquare },
+  { href: "#project-generator", label: "Project Topic Generator", icon: FlaskConical },
+  { href: "#ai-youtube", label: "AI YouTube", icon: Youtube },
+  { href: "#ai-file-chat", label: "AI File Chat", icon: FileJson },
+  { href: "#ai-vision", label: "AI Vision", icon: Eye },
+  { href: "#ai-editor", label: "AI Editor", icon: PenSquare },
+  { href: "#ai-detector", label: "AI Detector", icon: ScanSearch },
+  { href: "#ai-plagiarism", label: "AI Plagiarism", icon: BookCopy },
+  { href: "#ai-article-wizard", label: "AI Article Wizard", icon: Wand2 },
+  { href: "#seo-tool", label: "SEO Tool", icon: ListTodo },
+  { href: "#ai-code", label: "AI Code", icon: Code },
 ];
 
 const imageTools = [
-    { href: "#", label: "AI Image", icon: ImageIcon },
-    { href: "#", label: "AI Photo Studio", icon: Clapperboard },
-    { href: "#", label: "AI Avatar Videos", icon: Clapperboard }
+    { href: "#ai-image", label: "AI Image", icon: ImageIcon },
+    { href: "#ai-photo-studio", label: "AI Photo Studio", icon: Clapperboard },
+    { href: "#ai-avatar-videos", label: "AI Avatar Videos", icon: Clapperboard }
 ];
 
 const voiceTools = [
-    { href: "#", label: "AI Speech to Text", icon: Mic },
-    { href: "#", label: "AI Voiceover", icon: Mic }
+    { href: "#speech-to-text", label: "AI Speech to Text", icon: Mic },
+    { href: "#voiceover", label: "AI Voiceover", icon: Mic }
 ];
 
 const communityApps = [
-    { href: "#", label: "Android App", icon: AppWindow },
-    { href: "#", label: "Instagram", icon: Instagram }
+    { href: "#android-app", label: "Android App", icon: AppWindow },
+    { href: "#instagram", label: "Instagram", icon: Instagram }
 ];
 
 const NavList = ({ title, items }: { title: string, items: {href: string, label: string, icon: React.ElementType}[] }) => {
