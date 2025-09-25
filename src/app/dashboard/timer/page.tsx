@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from 'react';
@@ -15,8 +16,10 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import Image from 'next/image';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 
 type TimerMode = 'pomodoro' | 'shortBreak' | 'longBreak';
+type UiStyle = 'classic' | 'fun' | 'focused';
 
 const themeOptions = [
   { value: 'calm-city', label: 'Calm City', imageId: 'timer-calm-city' },
@@ -31,6 +34,7 @@ export default function TimerPage() {
   const [seconds, setSeconds] = useState(initialMinutes.pomodoro * 60);
   const [isActive, setIsActive] = useState(false);
   const [theme, setTheme] = useState(themeOptions[0].value);
+  const [uiStyle, setUiStyle] = useState<UiStyle>('classic');
   const [isFullScreen, setIsFullScreen] = useState(false);
   
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
@@ -117,19 +121,35 @@ export default function TimerPage() {
                 className="absolute inset-0 -z-10 object-cover brightness-75"
             />
         )}
-        <div className="bg-black/20 backdrop-blur-sm p-8 rounded-2xl w-full max-w-2xl flex flex-col items-center">
+        <div className={cn("p-8 rounded-2xl w-full max-w-2xl flex flex-col items-center transition-colors duration-300", 
+            uiStyle === 'classic' && "bg-black/20 backdrop-blur-sm",
+            uiStyle === 'fun' && "bg-pink-400/20 backdrop-blur-md",
+            uiStyle === 'focused' && "bg-gray-900/40 backdrop-blur-lg"
+        )}>
             <div className="flex gap-2 mb-8">
                 <Button variant={mode === 'pomodoro' ? 'secondary' : 'ghost'} className="rounded-full" onClick={() => switchMode('pomodoro')}>Pomodoro</Button>
                 <Button variant={mode === 'shortBreak' ? 'secondary' : 'ghost'} className="rounded-full" onClick={() => switchMode('shortBreak')}>Short Break</Button>
                 <Button variant={mode === 'longBreak' ? 'secondary' : 'ghost'} className="rounded-full" onClick={() => switchMode('longBreak')}>Long Break</Button>
             </div>
 
-            <h1 className="text-8xl md:text-9xl font-bold font-mono tracking-tighter mb-8">
+            <h1 className={cn("text-8xl md:text-9xl font-bold tracking-tighter mb-8",
+              uiStyle === 'classic' && "font-sans",
+              uiStyle === 'fun' && "font-headline text-yellow-300",
+              uiStyle === 'focused' && "font-mono text-cyan-300"
+            )}>
                 {formatTime(seconds)}
             </h1>
 
             <div className="flex items-center gap-4">
-                <Button onClick={toggleTimer} size="lg" className="rounded-full h-16 w-32 text-2xl bg-white text-primary hover:bg-gray-200">
+                <Button 
+                    onClick={toggleTimer} 
+                    size="lg" 
+                    className={cn("rounded-full h-16 w-32 text-2xl transition-all duration-300",
+                        uiStyle === 'classic' && "bg-white text-primary hover:bg-gray-200",
+                        uiStyle === 'fun' && "bg-yellow-400 text-purple-800 hover:bg-yellow-300 transform hover:scale-110",
+                        uiStyle === 'focused' && "bg-cyan-400/90 text-gray-900 hover:bg-cyan-300"
+                    )}
+                >
                     {isActive ? <Pause /> : <Play />}
                     <span className="ml-2">{isActive ? 'Pause' : 'Start'}</span>
                 </Button>
@@ -145,9 +165,9 @@ export default function TimerPage() {
                     <PopoverContent className="w-80">
                         <div className="grid gap-4">
                             <div className="space-y-2">
-                                <h4 className="font-medium leading-none">Settings</h4>
+                                <h4 className="font-medium leading-none">Timer Durations</h4>
                                 <p className="text-sm text-muted-foreground">
-                                Adjust your timer durations.
+                                Adjust your timer durations in minutes.
                                 </p>
                             </div>
                             <div className="grid gap-2">
@@ -165,12 +185,35 @@ export default function TimerPage() {
                                 </div>
                             </div>
                             <div className="space-y-2">
-                                <h4 className="font-medium leading-none">Theme</h4>
+                                <h4 className="font-medium leading-none">Background Theme</h4>
                                 <div className="grid grid-cols-2 gap-2">
                                     {themeOptions.map(option => (
                                         <Button key={option.value} variant={theme === option.value ? 'secondary' : 'ghost'} onClick={() => setTheme(option.value)}>{option.label}</Button>
                                     ))}
                                 </div>
+                            </div>
+                            <div className="space-y-2">
+                                <h4 className="font-medium leading-none">UI Style</h4>
+                                <RadioGroup defaultValue={uiStyle} onValueChange={(value: UiStyle) => setUiStyle(value)} className='grid grid-cols-3 gap-2'>
+                                    <div>
+                                        <RadioGroupItem value="classic" id="classic" className="sr-only" />
+                                        <Label htmlFor="classic" className={cn("block w-full text-center p-2 border rounded-md cursor-pointer", uiStyle === 'classic' && 'bg-secondary text-secondary-foreground')}>
+                                            Classic
+                                        </Label>
+                                    </div>
+                                    <div>
+                                        <RadioGroupItem value="fun" id="fun" className="sr-only" />
+                                        <Label htmlFor="fun" className={cn("block w-full text-center p-2 border rounded-md cursor-pointer", uiStyle === 'fun' && 'bg-secondary text-secondary-foreground')}>
+                                            Fun
+                                        </Label>
+                                    </div>
+                                    <div>
+                                        <RadioGroupItem value="focused" id="focused" className="sr-only" />
+                                        <Label htmlFor="focused" className={cn("block w-full text-center p-2 border rounded-md cursor-pointer", uiStyle === 'focused' && 'bg-secondary text-secondary-foreground')}>
+                                            Focused
+                                        </Label>
+                                    </div>
+                                </RadioGroup>
                             </div>
                         </div>
                     </PopoverContent>
@@ -199,3 +242,5 @@ export default function TimerPage() {
     </div>
   );
 }
+
+    
