@@ -18,7 +18,7 @@ const fontBody = Inter({
 
 
 export const metadata: Metadata = {
-  title: 'Qivra',
+  title: 'StudyMune',
   description: 'An academic productivity platform for students.',
 };
 

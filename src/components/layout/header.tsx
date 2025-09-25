@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '../theme-toggle';
 
-const QivraLogo = () => (
+const StudyMuneLogo = () => (
     <svg
       width="32"
       height="32"
@@ -11,20 +11,11 @@ const QivraLogo = () => (
       xmlns="http://www.w3.org/2000/svg"
       className="text-primary"
     >
-      <path
-        d="M16 28C22.6274 28 28 22.6274 28 16C28 9.37258 22.6274 4 16 4C9.37258 4 4 9.37258 4 16C4 22.6274 9.37258 28 16 28Z"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M22 22L27 27"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+        <path d="M6 26V9.5C6 8.16667 6.41667 7.04167 7.25 6.125C8.08333 5.20833 9.16667 4.75 10.5 4.75H24" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M26 26V9.5C26 8.16667 25.5833 7.04167 24.75 6.125C23.9167 5.20833 22.8333 4.75 21.5 4.75H8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M11 26C11 24.8333 11.25 23.9167 11.75 23.25C12.25 22.5833 13.0417 22.125 14.125 21.875C15.2083 21.625 16.3333 21.625 17.5 21.875C18.6667 22.125 19.625 22.5833 20.375 23.25" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M12 11H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+        <path d="M12 15H17" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
     </svg>
   );
 
@@ -34,8 +25,8 @@ export default function Header() {
       <div className="container flex h-16 items-center">
         <div className="mr-4 flex items-center">
           <Link href="/" className="flex items-center space-x-2">
-            <QivraLogo />
-            <span className="font-bold text-lg font-headline">Qivra</span>
+            <StudyMuneLogo />
+            <span className="font-bold text-lg font-headline">StudyMune</span>
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
