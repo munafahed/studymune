@@ -37,7 +37,9 @@ import {
   AlarmClock,
   Clock,
   FileUp,
-  Calculator
+  Calculator,
+  HelpCircle,
+  FileJson2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -118,6 +120,7 @@ const tools = [
     { id: 'podcast_summary', href: '/dashboard/podcast-summarizer', icon: <Radio className="w-6 h-6" />, title: 'Podcast Summarizer', description: 'Summarize your favorite podcasts using a URL or file upload.', category: 'Productivity', isFavorite: false },
     { id: 'presentation_generator', href: '/dashboard/presentation-generator', icon: <Presentation className="w-6 h-6" />, title: 'Presentation Generator', description: 'Generate a presentation with a specified number of slides.', category: 'Productivity', isFavorite: false },
     { id: 'slide_designer', href: '/dashboard/slide-designer', icon: <Brush className="w-6 h-6" />, title: 'Slide Designer', description: 'Choose from various templates to design your presentation slides.', category: 'Productivity', isFavorite: false },
+    { id: 'speech_to_text', href: '/dashboard/transcription', icon: <Mic2 className="w-6 h-6" />, title: 'Speech to Text', description: 'Upload an audio lecture and receive a full text transcript.', category: 'Productivity', isFavorite: false },
 
     // Productivity
     { id: 'text_to_pdf', href: '/dashboard/text-to-pdf', icon: <FileJson2 className="w-6 h-6" />, title: 'Text to PDF', description: 'Convert your text into a downloadable PDF document instantly.', category: 'Productivity', isFavorite: false },
