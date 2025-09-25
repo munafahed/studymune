@@ -24,7 +24,7 @@ export default function InteractiveBackground() {
     () => ({
       background: {
         color: {
-          value: theme === 'dark' ? 'hsl(22 10% 10%)' : 'hsl(105 10% 96%)',
+          value: theme === 'dark' ? 'hsl(260 20% 5%)' : 'hsl(105 10% 96%)',
         },
       },
       fpsLimit: 60,
@@ -32,29 +32,31 @@ export default function InteractiveBackground() {
         events: {
           onHover: {
             enable: true,
-            mode: 'repulse',
+            mode: 'grab',
           },
         },
         modes: {
-          repulse: {
-            distance: 100,
-            duration: 0.4,
+          grab: {
+            distance: 200,
+            links: {
+                opacity: 0.5,
+            }
           },
         },
       },
       particles: {
         color: {
-          value: theme === 'dark' ? 'hsl(138 30% 40%)' : 'hsl(138 30% 30%)',
+          value: theme === 'dark' ? '#c084fc' : 'hsl(138 30% 30%)',
         },
         links: {
-          color: theme === 'dark' ? 'hsl(138 30% 50%)' : 'hsl(138 30% 40%)',
+          color: theme === 'dark' ? '#a855f7' : 'hsl(138 30% 40%)',
           distance: 150,
           enable: true,
-          opacity: 0.5,
+          opacity: 0.2,
           width: 1,
         },
         collisions: {
-          enable: true,
+          enable: false,
         },
         move: {
           direction: 'none',
@@ -62,8 +64,8 @@ export default function InteractiveBackground() {
           outModes: {
             default: 'bounce',
           },
-          random: false,
-          speed: 2,
+          random: true,
+          speed: 1,
           straight: false,
         },
         number: {
@@ -71,16 +73,16 @@ export default function InteractiveBackground() {
             enable: true,
             area: 800,
           },
-          value: 80,
+          value: 40,
         },
         opacity: {
-          value: 0.5,
+          value: { min: 0.1, max: 0.5 },
         },
         shape: {
           type: 'circle',
         },
         size: {
-          value: { min: 1, max: 5 },
+          value: { min: 1, max: 8 },
         },
       },
       detectRetina: true,
