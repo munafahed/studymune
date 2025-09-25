@@ -20,9 +20,12 @@ import {
   AlarmClock,
   Clock,
   FileUp,
+  ArrowRight,
 } from 'lucide-react';
 import Header from '@/components/layout/header';
 import Footer from '@/components/layout/footer';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 const tools = [
   {
@@ -151,22 +154,41 @@ export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <main className="flex-1 container py-8">
-        <div className="mb-8">
-          <h1 className="font-headline text-4xl font-bold text-primary">Your Academic Toolkit</h1>
-          <p className="text-muted-foreground mt-2">All the tools you need for success, in one place.</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {tools.map((tool) => (
-            <ToolCard
-              key={tool.title}
-              title={tool.title}
-              description={tool.description}
-              href={tool.href}
-              icon={tool.icon}
-            />
-          ))}
-        </div>
+      <main className="flex-1">
+        <section 
+            className="relative h-[60vh] flex items-center justify-center text-center text-white bg-cover bg-center"
+            style={{backgroundImage: "url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080')"}}
+            data-ai-hint="students collaborating"
+        >
+            <div className="absolute inset-0 bg-black/50"></div>
+            <div className="relative container">
+                <h1 className="text-5xl md:text-7xl font-headline font-bold">Welcome to Scholar Suite</h1>
+                <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto">Your all-in-one platform for academic excellence. Let's make learning smarter, not harder.</p>
+                <Button asChild size="lg" className="mt-8">
+                    <Link href="#tools">
+                        Get Started <ArrowRight className="ml-2 h-5 w-5" />
+                    </Link>
+                </Button>
+            </div>
+        </section>
+
+        <section id="tools" className="container py-16">
+            <div className="mb-12 text-center">
+              <h2 className="font-headline text-4xl font-bold text-primary">Your Academic Toolkit</h2>
+              <p className="text-muted-foreground mt-2">All the tools you need for success, in one place.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {tools.map((tool) => (
+                <ToolCard
+                  key={tool.title}
+                  title={tool.title}
+                  description={tool.description}
+                  href={tool.href}
+                  icon={tool.icon}
+                />
+              ))}
+            </div>
+        </section>
       </main>
       <Footer />
     </div>
