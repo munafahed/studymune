@@ -27,7 +27,7 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Current Plan</CardTitle>
@@ -37,18 +37,6 @@ export default function DashboardPage() {
             <div className="text-2xl font-bold">Premium</div>
             <p className="text-xs text-muted-foreground">
               Unlimited access to all tools.
-            </p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Team Members</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">+5</div>
-             <p className="text-xs text-muted-foreground">
-              Invite more to collaborate.
             </p>
           </CardContent>
         </Card>
@@ -78,25 +66,6 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       </div>
-
-       <Card>
-          <CardHeader>
-            <CardTitle>Invite Your Team</CardTitle>
-            <CardDescription>
-              Collaborate on projects by inviting your classmates or team members.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-center -space-x-2 mb-4">
-              <Image src="https://i.pravatar.cc/150?img=1" width={40} height={40} alt="User 1" className="rounded-full border-2 border-background" />
-              <Image src="https://i.pravatar.cc/150?img=2" width={40} height={40} alt="User 2" className="rounded-full border-2 border-background" />
-              <Image src="https://i.pravatar.cc/150?img=3" width={40} height={40} alt="User 3" className="rounded-full border-2 border-background" />
-            </div>
-            <Button>
-              Invite a member <ArrowUpRight className="ml-2 h-4 w-4" />
-            </Button>
-          </CardContent>
-        </Card>
     </div>
   )
 }
