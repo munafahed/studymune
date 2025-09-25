@@ -6,3 +6,4 @@ import '@/ai/flows/ai-essay-report-generation.ts';
 import '@/ai/flows/multi-language-summarization.ts';
 import '@/ai/flows/unified-language-tool.ts';
 import '@/ai/flows/question-generation.ts';
+import '@/ai/flows/flashcard-generation.ts';
